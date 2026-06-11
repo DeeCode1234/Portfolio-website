@@ -1,0 +1,469 @@
+const jobs = [
+  // Example structure:
+  // {
+  //   id: 1,
+  //   title: "Project Name",
+  //   company: "Company/Platform",
+  //   description: "Brief description of what you did",
+  //   category: "security", // or "development" or "animation"
+  //   link: "https://example.com",
+  //   icon: "fa-shield-alt", // Font Awesome icon class
+  //   tags: ["Tag1", "Tag2"]
+  // }
+];<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="favicon - Copy.ico" type="image/x-icon" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-blue: #0d47a1;
+        --secondary-blue: #1976d2;
+        --light-blue: #e3f2fd;
+        --accent-blue: #42a5f5;
+        --dark-text: #1a237e;
+      }
+
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: var(--dark-text);
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        padding-top: 70px;
+      }
+
+      /* Navbar */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1030;
+        background: linear-gradient(90deg, var(--primary-blue) 0%, var(--secondary-blue) 100%) !important;
+        box-shadow: 0 2px 10px rgba(13, 71, 161, 0.2);
+        padding: 1rem 2rem;
+      }
+
+      .navbar .nav-link {
+        color: white !important;
+        font-weight: 500;
+        margin-right: 2rem;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .navbar .nav-link:hover {
+        color: var(--accent-blue) !important;
+      }
+
+      .navbar .nav-link.active {
+        color: var(--accent-blue) !important;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--accent-blue);
+      }
+
+      .navbar-brand {
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: white !important;
+        letter-spacing: 1px;
+      }
+
+      /* Page Header */
+      .page-header {
+        background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+        color: white;
+        padding: 80px 20px 40px;
+        text-align: center;
+      }
+
+      .page-header h1 {
+        font-size: 2.8rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      .page-header p {
+        font-size: 1.1rem;
+        opacity: 0.9;
+      }
+
+      /* Section Styling */
+      section {
+        padding: 60px 20px;
+      }
+
+      section h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary-blue);
+        margin-bottom: 3rem;
+        position: relative;
+        padding-bottom: 1rem;
+      }
+
+      section h2::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, var(--secondary-blue), var(--accent-blue));
+        border-radius: 2px;
+      }
+
+      /* Jobs Section */
+      .jobs-container {
+        background: white;
+      }
+
+      .job-card {
+        background: white;
+        border: 2px solid var(--light-blue);
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 15px rgba(13, 71, 161, 0.1);
+        transition: all 0.3s ease;
+        display: flex;
+        gap: 1.5rem;
+        align-items: flex-start;
+      }
+
+      .job-card:hover {
+        border-color: var(--secondary-blue);
+        box-shadow: 0 8px 25px rgba(13, 71, 161, 0.2);
+        transform: translateY(-3px);
+      }
+
+      .job-icon {
+        font-size: 2.5rem;
+        color: var(--secondary-blue);
+        flex-shrink: 0;
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--light-blue);
+        border-radius: 50%;
+      }
+
+      .job-content {
+        flex: 1;
+      }
+
+      .job-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--primary-blue);
+        margin-bottom: 0.5rem;
+      }
+
+      .job-company {
+        font-size: 1.1rem;
+        color: var(--secondary-blue);
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      .job-description {
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+      }
+
+      .job-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(90deg, var(--secondary-blue), var(--accent-blue));
+        color: white;
+        padding: 0.7rem 1.5rem;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+
+      .job-link:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 12px rgba(13, 71, 161, 0.3);
+        color: white;
+      }
+
+      .job-link i {
+        font-size: 1rem;
+      }
+
+      .job-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+
+      .job-tag {
+        background: var(--light-blue);
+        color: var(--secondary-blue);
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        border: 1px solid var(--secondary-blue);
+      }
+
+      /* Category Filter */
+      .category-filter {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 3rem;
+      }
+
+      .filter-btn {
+        background: white;
+        border: 2px solid var(--secondary-blue);
+        color: var(--secondary-blue);
+        padding: 0.6rem 1.5rem;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: linear-gradient(90deg, var(--secondary-blue), var(--accent-blue));
+        color: white;
+        border-color: transparent;
+      }
+
+      /* Empty State */
+      .empty-state {
+        text-align: center;
+        padding: 3rem 1rem;
+        background: var(--light-blue);
+        border-radius: 12px;
+        margin: 2rem 0;
+      }
+
+      .empty-state i {
+        font-size: 3rem;
+        color: var(--secondary-blue);
+        margin-bottom: 1rem;
+        display: block;
+      }
+
+      .empty-state p {
+        color: #666;
+        font-size: 1.1rem;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--primary-blue);
+        color: white;
+        text-align: center;
+        padding: 2rem;
+        margin-top: 50px;
+      }
+
+      footer p {
+        margin: 0;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .page-header h1 {
+          font-size: 2rem;
+        }
+
+        .job-card {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .job-icon {
+          width: 50px;
+          height: 50px;
+          font-size: 2rem;
+        }
+
+        section h2 {
+          font-size: 2rem;
+        }
+
+        .category-filter {
+          flex-direction: column;
+        }
+
+        .filter-btn {
+          width: 100%;
+        }
+      }
+    </style>
+    <title>Portfolio & Jobs - Demi</title>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-md">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html"><i class="fas fa-rocket"></i> Demi</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+          title="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="index.html#about">About</a>
+            <a class="nav-link" href="index.html#skills">Skills</a>
+            <a class="nav-link" href="index.html#projects">Projects</a>
+            <a class="nav-link active" href="jobs.html">Portfolio</a>
+            <a class="nav-link" href="index.html#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <div class="container">
+        <h1>My Portfolio & Jobs</h1>
+        <p>Links to my professional work across security, development, and animation</p>
+      </div>
+    </div>
+
+    <!-- Jobs Section -->
+    <section class="jobs-container">
+      <div class="container">
+        <!-- Category Filter -->
+        <div class="category-filter">
+          <button class="filter-btn active" onclick="filterJobs('all')" data-category="all">All</button>
+          <button class="filter-btn" onclick="filterJobs('security')" data-category="security"><i class="fas fa-shield-alt"></i> Security</button>
+          <button class="filter-btn" onclick="filterJobs('development')" data-category="development"><i class="fas fa-code"></i> Development</button>
+          <button class="filter-btn" onclick="filterJobs('animation')" data-category="animation"><i class="fas fa-film"></i> Animation</button>
+        </div>
+
+        <!-- Jobs List -->
+        <div id="jobsList">
+          <!-- Job cards will be rendered here by JavaScript -->
+        </div>
+
+        <!-- Empty State (shown when no jobs added) -->
+        <div class="empty-state" id="emptyState">
+          <i class="fas fa-briefcase"></i>
+          <p>No jobs added yet. Add your first job to get started!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 Demi Portfolio. All rights reserved.</p>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDPRK3+c9qN1JruXQDc/tG8fwJ"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      const jobs = [
+        {
+       id: 1,
+       title: "Project Name",
+       company: "Company/Platform",
+        description: "Brief description of what you did",
+       category: "security",
+       link: "https://example.com",
+        icon: "fa-shield-alt", 
+        tags: ["Tag1", "Tag2"]
+       }
+      ];
+
+      let activeFilter = 'all';
+
+      function renderJobs(filter = 'all') {
+        const jobsList = document.getElementById('jobsList');
+        const emptyState = document.getElementById('emptyState');
+
+        if (jobs.length === 0) {
+          jobsList.innerHTML = '';
+          emptyState.style.display = 'block';
+          return;
+        }
+
+        emptyState.style.display = 'none';
+
+        let filteredJobs = jobs;
+        if (filter !== 'all') {
+          filteredJobs = jobs.filter(job => job.category === filter);
+        }
+
+        jobsList.innerHTML = filteredJobs.map(job => `
+          <div class="job-card" data-category="${job.category}">
+            <div class="job-icon">
+              <i class="fas ${job.icon}"></i>
+            </div>
+            <div class="job-content">
+              <h3 class="job-title">${job.title}</h3>
+              <p class="job-company">${job.company}</p>
+              <p class="job-description">${job.description}</p>
+              <a href="${job.link}" target="_blank" class="job-link">
+                <i class="fas fa-external-link-alt"></i>
+                View Project
+              </a>
+              <div class="job-tags">
+                ${job.tags.map(tag => `<span class="job-tag">${tag}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function filterJobs(category) {
+        activeFilter = category;
+
+        // Update active button
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.classList.remove('active');
+        });
+        event.target.classList.add('active');
+
+        renderJobs(category);
+      }
+
+      // Initial render
+      renderJobs();
+    </script>
+  </body>
+</html>
